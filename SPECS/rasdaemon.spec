@@ -1,6 +1,6 @@
 Name:			rasdaemon
 Version:		0.4.1
-Release:		5%{?dist}
+Release:		7%{?dist}
 Summary:		Utility to receive RAS error tracings
 Group:			Applications/System
 License:		GPLv2
@@ -19,6 +19,8 @@ Requires(post):		systemd-units
 Requires(preun):	systemd-units
 Requires(postun):	systemd-units
 
+Patch:			rasdaemon-fix_service_file.patch
+
 %description
 %{name} is a RAS (Reliability, Availability and Serviceability) logging tool.
 It currently records memory errors, using the EDAC tracing events.
@@ -31,6 +33,7 @@ an utility for reporting current error counts from the EDAC sysfs files.
 
 %prep
 %setup -q
+%patch -p1
 
 %build
 autoreconf -vfi
@@ -57,6 +60,12 @@ rm -rf %{buildroot}
 %{_sysconfdir}/ras/dimm_labels.d
 
 %changelog
+* Fri Jan 17 2014 Aristeu Rozanski <aris@redhat.com> 0.4.1-7.el7
+- Fixed rasdaemon.service executable path [1043478]
+ 
+* Fri Dec 27 2013 Daniel Mach <dmach@redhat.com> - 0.4.1-6
+- Mass rebuild 2013-12-27
+
 * Tue Aug 20 2013 Aristeu Rozanski <aris@redhat.com> 0.4.1-5.el7
 - Applied Jarod Wilson fixes required to pass rpmlint tests
 
