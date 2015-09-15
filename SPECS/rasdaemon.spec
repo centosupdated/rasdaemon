@@ -2,7 +2,7 @@
 
 Name:			rasdaemon
 Version:		0.4.1
-Release:		14%{?dist}
+Release:		14.1%{?dist}
 Summary:		Utility to receive RAS error tracings
 Group:			Applications/System
 License:		GPLv2
@@ -53,6 +53,17 @@ Patch27: 0037-rasdaemon-sqlite-truncates-some-MCE-fields-to-32-bit.patch
 Patch28: 0038-rasdaemon-fix-mce-numfield-decoded-error.patch
 Patch29: 0039-rasdaemon-do-not-assume-dimmX-directories-will-be-pr.patch
 Patch30: 0040-rasdaemon-add-more-dell-labels.patch
+Patch31: 0041-rasdaemon-add-support-for-Haswell.patch
+Patch32: 0042-rasdaemon-decode-new-simple-error-code-number-6.patch
+Patch33: 0043-rasdaemon-Add-missing-entry-to-Ivy-Bridge-memory-con.patch
+Patch34: 0044-rasdaemon-Identify-Ivy-Bridge-properly.patch
+Patch35: 0045-rasdaemon-add-support-for-Broadwell.patch
+Patch36: 0046-rasdaemon-add-support-for-Knights-Landing.patch
+Patch37: 0047-rasdaemon-properly-pring-message-strings-in-decode_b.patch
+Patch38: 0048-rasdaemon-add-missing-semicolon-in-hsw_decode_model.patch
+Patch39: 0049-rasdaemon-enable-IMC-status-usage-for-Haswell-E.patch
+Patch40: 0050-rasdaemon-make-sure-the-error-is-valid-before-handli.patch
+#Patch41: 0051-rasdaemon-add-support-to-match-the-machine-by-system.patch
 
 
 %description
@@ -97,6 +108,17 @@ an utility for reporting current error counts from the EDAC sysfs files.
 %patch28 -p1
 %patch29 -p1
 %patch30 -p1
+%patch31 -p1
+%patch32 -p1
+%patch33 -p1
+%patch34 -p1
+%patch35 -p1
+%patch36 -p1
+%patch37 -p1
+%patch38 -p1
+%patch39 -p1
+%patch40 -p1
+#%patch41 -p1
 
 %build
 autoreconf -vfi
@@ -124,6 +146,9 @@ rm -rf %{buildroot}
 %{_sysconfdir}/ras/dimm_labels.d
 
 %changelog
+* Wed Jun 03 2015 Aristeu Rozanski <aris@redhat.com> 0.4.1-14.1.el7
+- add support to Haswell and newer processors [1230243]
+
 * Tue Dec 16 2014 Aristeu Rozanski <aris@redhat.com> 0.4.1-14.el7
 - properly install the labels so it can be packaged [1073090]
 
