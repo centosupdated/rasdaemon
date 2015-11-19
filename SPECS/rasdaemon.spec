@@ -2,7 +2,7 @@
 
 Name:			rasdaemon
 Version:		0.4.1
-Release:		14.1%{?dist}
+Release:		20%{?dist}
 Summary:		Utility to receive RAS error tracings
 Group:			Applications/System
 License:		GPLv2
@@ -14,7 +14,7 @@ BuildRoot:		%{_tmppath}/%{name}-%{version}-%{release}-root-%(%{__id_u} -n)
 BuildRequires:		autoconf, automake, gettext-devel, libtool, sqlite-devel
 Requires:		hwdata, perl-DBD-SQLite
 %ifnarch %{arm}
-%ifnarch ppc64le
+%ifnarch %{power64}
 Requires:		dmidecode
 %endif
 %endif
@@ -63,7 +63,13 @@ Patch37: 0047-rasdaemon-properly-pring-message-strings-in-decode_b.patch
 Patch38: 0048-rasdaemon-add-missing-semicolon-in-hsw_decode_model.patch
 Patch39: 0049-rasdaemon-enable-IMC-status-usage-for-Haswell-E.patch
 Patch40: 0050-rasdaemon-make-sure-the-error-is-valid-before-handli.patch
-#Patch41: 0051-rasdaemon-add-support-to-match-the-machine-by-system.patch
+Patch41: 0051-rasdaemon-add-support-to-match-the-machine-by-system.patch
+Patch42: 0052-rasdaemon-add-internal-errors-of-IA32_MC4_STATUS-for.patch
+Patch43: 0053-rasdaemon-remove-a-space-from-mcgstatus_msg.patch
+Patch44: 0054-rasdaemon-unnecessary-comma-for-empty-mc_location-st.patch
+Patch45: 0055-rasdaemon-use-MCA-error-msg-as-error_msg.patch
+Patch46: 0056-x86-rasdaemon-Add-support-to-log-Local-Machine-Check.patch
+Patch47: 0057-rasdaemon-add-support-for-haswell-ex.patch
 
 
 %description
@@ -118,7 +124,13 @@ an utility for reporting current error counts from the EDAC sysfs files.
 %patch38 -p1
 %patch39 -p1
 %patch40 -p1
-#%patch41 -p1
+%patch41 -p1
+%patch42 -p1
+%patch43 -p1
+%patch44 -p1
+%patch45 -p1
+%patch46 -p1
+%patch47 -p1
 
 %build
 autoreconf -vfi
@@ -146,8 +158,23 @@ rm -rf %{buildroot}
 %{_sysconfdir}/ras/dimm_labels.d
 
 %changelog
-* Wed Jun 03 2015 Aristeu Rozanski <aris@redhat.com> 0.4.1-14.1.el7
-- add support to Haswell and newer processors [1230243]
+* Wed Sep 30 2015 Aristeu Rozanski <aris@redhat.com> 0.4.1-20.el7
+- add support for Haswell EP/EX [1267137]
+
+* Mon Jul 27 2015 Aristeu Rozanski <aris@redhat.com> 0.4.1-19.el7
+- pull latest fixes by Seiichi Ikarashi from upstream [1243941]
+
+* Mon Jul 27 2015 Aristeu Rozanski <aris@redhat.com> 0.4.1-18.el7
+- don't depend on dmidecode on ppc64, fix typo [1244593]
+
+* Wed Jul 22 2015 Aristeu Rozanski <aris@redhat.com> 0.4.1-17.el7
+- don't depend on dmidecode on ppc64 [1244593]
+
+* Wed Jul 08 2015 Aristeu Rozanski <aris@redhat.com> 0.4.1-16.el7
+- allow label files to specify by system product name [1168340]
+
+* Wed Jun 03 2015 Aristeu Rozanski <aris@redhat.com> 0.4.1-15.el7
+- add support to Haswell and newer processors [1221912]
 
 * Tue Dec 16 2014 Aristeu Rozanski <aris@redhat.com> 0.4.1-14.el7
 - properly install the labels so it can be packaged [1073090]
