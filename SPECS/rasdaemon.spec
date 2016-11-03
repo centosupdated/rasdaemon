@@ -2,7 +2,7 @@
 
 Name:			rasdaemon
 Version:		0.4.1
-Release:		20%{?dist}
+Release:		24%{?dist}
 Summary:		Utility to receive RAS error tracings
 Group:			Applications/System
 License:		GPLv2
@@ -70,7 +70,13 @@ Patch44: 0054-rasdaemon-unnecessary-comma-for-empty-mc_location-st.patch
 Patch45: 0055-rasdaemon-use-MCA-error-msg-as-error_msg.patch
 Patch46: 0056-x86-rasdaemon-Add-support-to-log-Local-Machine-Check.patch
 Patch47: 0057-rasdaemon-add-support-for-haswell-ex.patch
-
+Patch48: 0058-rasdaemon-fix-typos-on-ras-mc-ctl-man-page.patch
+Patch49: 0059-rasdaemon-Add-support-for-Knights-Landing-processor.patch
+Patch50: 0060-mce-intel-knl-Fix-CodingStyle.patch
+Patch51: 0061-Add-Broadwell-DE-MSCOD-values.patch
+Patch52: 0062-Add-Broadwell-EP-EX-MSCOD-values.patch
+# Patch53 was submitted upstream but not merged yet
+Patch53: rasdaemon-dont_use_memerror_log_enable_on_knl.patch
 
 %description
 %{name} is a RAS (Reliability, Availability and Serviceability) logging tool.
@@ -131,6 +137,12 @@ an utility for reporting current error counts from the EDAC sysfs files.
 %patch45 -p1
 %patch46 -p1
 %patch47 -p1
+%patch48 -p1
+%patch49 -p1
+%patch50 -p1
+%patch51 -p1
+%patch52 -p1
+%patch53 -p1
 
 %build
 autoreconf -vfi
@@ -158,6 +170,19 @@ rm -rf %{buildroot}
 %{_sysconfdir}/ras/dimm_labels.d
 
 %changelog
+* Wed Aug 24 2016 Aristeu Rozanski <aris@redaht.com> 0.4.1-24.el7
+- don't use MemError Log Enable on Knights Landing [1273326]
+
+* Fri Apr 15 2016 Aristeu Rozanski <aris@redhat.com> 0.4.1-23.el7
+- add Broadwell DE/EP/EX MSCOD values [1299512]
+
+* Mon Feb 08 2016 Aristeu Rozanski <aris@redhat.com> 0.4.1-22.el7
+- add missing upstream patches for Knights Landing [1273326]
+- fix documentation typos [1247562]
+
+* Thu Dec 03 2015 Aristeu Rozanski <aris@redhat.com> 0.4.1-21.el7
+- add support for Knights Landing [1273326]
+
 * Wed Sep 30 2015 Aristeu Rozanski <aris@redhat.com> 0.4.1-20.el7
 - add support for Haswell EP/EX [1267137]
 
