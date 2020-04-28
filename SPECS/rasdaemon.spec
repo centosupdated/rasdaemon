@@ -1,6 +1,6 @@
 Name:			rasdaemon
 Version:		0.6.1
-Release:		2%{?dist}
+Release:		3%{?dist}
 Summary:		Utility to receive RAS error tracings
 Group:			Applications/System
 License:		GPLv2
@@ -24,6 +24,7 @@ Requires(preun):	systemd
 Requires(postun):	systemd
 
 Patch1: 60a91e4da4f2daf2b10143fc148a8043312b61e5.patch
+Patch2: a16ca0711001957ee98f2c124abce0fa1f801529.patch
 
 %description
 %{name} is a RAS (Reliability, Availability and Serviceability) logging tool.
@@ -37,7 +38,8 @@ an utility for reporting current error counts from the EDAC sysfs files.
 
 %prep
 %setup -q
-%patch1 -p1 
+%patch1 -p1
+%patch2 -p1
 
 %build
 %ifarch %{arm} aarch64
@@ -63,6 +65,9 @@ rm INSTALL %{buildroot}/usr/include/*.h
 %{_sysconfdir}/ras/dimm_labels.d
 
 %changelog
+* Thu Jul 11 2019 Aristeu Rozanski <aris@redhat.com> 0.6.1-3
+- Add support for AMD scalable MCA [1725488]
+
 * Mon Aug 20 2018 Aristeu Rozanski <aris@redhat.com> 0.6.1-2
 - Add support for error count display [1573685]
 
