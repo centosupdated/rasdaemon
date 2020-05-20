@@ -2,7 +2,7 @@
 
 Name:			rasdaemon
 Version:		0.4.1
-Release:		35%{?dist}
+Release:		37%{?dist}
 Summary:		Utility to receive RAS error tracings
 Group:			Applications/System
 License:		GPLv2
@@ -86,6 +86,9 @@ Patch59: 0068-rasdaemon-add-support-for-non-standard-error-decoder.patch
 Patch60: 0069-rasdaemon-add-support-for-ARM-events.patch
 Patch61: 0070-rasdaemon-ARM-fully-initialize-ras_arm_event.patch
 Patch62: 0071-rasdaemon-ras-mc-ctl-add-option-to-show-error-counts.patch
+Patch63: 9baae41e14b825b487c80a743a21bfdf6175bd19.patch
+Patch64: 008125849f94a5c7d8ccbd56ed1156f49169d273.patch
+Patch65: 3dca35f17effa102b7140d5554401ef2292425b7.patch
 
 %description
 %{name} is a RAS (Reliability, Availability and Serviceability) logging tool.
@@ -161,6 +164,9 @@ an utility for reporting current error counts from the EDAC sysfs files.
 %patch60 -p1
 %patch61 -p1
 %patch62 -p1
+%patch63 -p1
+%patch64 -p1
+%patch65 -p1
 
 %build
 autoreconf -vfi
@@ -189,6 +195,12 @@ rm -rf %{buildroot}
 %{_sysconfdir}/ras/dimm_labels.d
 
 %changelog
+* Wed Mar 18 2020 Aristeu Rozanski <aris@redhat.com> 0.4.1-37.el7
+- rasdaemon: fix error handling in ras_mc_event_opendb [1694748]
+
+* Fri Jan 10 2020 Aristeu Rozanski <aris@redhat.com> 0.4.1-36.el7
+- ras-mce-handler: fix mcgstatus message print [1525210]
+
 * Fri Jan 25 2019 Aristeu Rozanski <aris@redhat.com> 0.4.1-35.el7
 - Add support to show error counts only [1573686]
 
