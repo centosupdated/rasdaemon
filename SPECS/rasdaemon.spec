@@ -1,6 +1,6 @@
 Name:			rasdaemon
 Version:		0.6.1
-Release:		3%{?dist}
+Release:		5%{?dist}
 Summary:		Utility to receive RAS error tracings
 Group:			Applications/System
 License:		GPLv2
@@ -25,6 +25,8 @@ Requires(postun):	systemd
 
 Patch1: 60a91e4da4f2daf2b10143fc148a8043312b61e5.patch
 Patch2: a16ca0711001957ee98f2c124abce0fa1f801529.patch
+Patch3: add_upstream_labels.patch
+Patch4: b22be68453b2497e86cbd273b9cd56fadc5859e3.patch
 
 %description
 %{name} is a RAS (Reliability, Availability and Serviceability) logging tool.
@@ -40,6 +42,8 @@ an utility for reporting current error counts from the EDAC sysfs files.
 %setup -q
 %patch1 -p1
 %patch2 -p1
+%patch3 -p1
+%patch4 -p1
 
 %build
 %ifarch %{arm} aarch64
@@ -53,6 +57,7 @@ make %{?_smp_mflags}
 make install DESTDIR=%{buildroot}
 install -D -p -m 0644 misc/rasdaemon.service %{buildroot}/%{_unitdir}/rasdaemon.service
 install -D -p -m 0644 misc/ras-mc-ctl.service %{buildroot}%{_unitdir}/ras-mc-ctl.service
+install -D -p -m 0655 labels/* %{buildroot}%{_sysconfdir}/ras/dimm_labels.d
 rm INSTALL %{buildroot}/usr/include/*.h
 
 %files
@@ -65,6 +70,12 @@ rm INSTALL %{buildroot}/usr/include/*.h
 %{_sysconfdir}/ras/dimm_labels.d
 
 %changelog
+* Wed Apr 08 2020 Aristeu Rozanski <aris@redhat.com> 0.6.1-5
+- Fix high CPU usage when CPUs are offline [1683420]
+
+* Wed Apr 08 2020 Aristeu Rozanski <aris@redhat.com> 0.6.1-4
+- Include upstream labels [1665418]
+
 * Thu Jul 11 2019 Aristeu Rozanski <aris@redhat.com> 0.6.1-3
 - Add support for AMD scalable MCA [1725488]
 
