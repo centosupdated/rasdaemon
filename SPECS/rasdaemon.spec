@@ -24,6 +24,12 @@ Requires(post):		systemd
 Requires(preun):	systemd
 Requires(postun):	systemd
 
+Patch1: 659abc11853a4bfc7e9dd51f7c7a90449b1747a9.patch
+Patch2: 129f20ba5e0b8b5881539e0038e97ef353d5d294.patch
+Patch3: 51f989b7c599df88a2aad8dd27b129f448009fc4.patch
+Patch4: 3f9af0adc4c11b60c3969c0fc0bb209c0fbfdc8e.patch
+Patch5: 3f1fa60f2fef32c05bed1f21617311216ee80026.patch
+
 %description
 %{name} is a RAS (Reliability, Availability and Serviceability) logging tool.
 It currently records memory errors, using the EDAC tracing events.
@@ -36,6 +42,11 @@ an utility for reporting current error counts from the EDAC sysfs files.
 
 %prep
 %setup -q
+%patch1 -p1
+%patch2 -p1
+%patch3 -p1
+%patch4 -p1
+%patch5 -p1
 
 %build
 %ifarch %{arm} aarch64
@@ -62,8 +73,7 @@ rm INSTALL %{buildroot}/usr/include/*.h
 
 %changelog
 * Tue Feb 23 2021 David Johansen <david@makewhat.is> - 0.6.6-1
-- Bump to version 0.6.6
-- cherry-picked ras-mc-ctl fixes: 059a901, d98326e, 5d00690, 0862a09, 546cf71
+- Bump to version 0.6.6 and include patches for ras-mc-ctl fixes
 
 * Wed Jan 27 2021 Fedora Release Engineering <releng@fedoraproject.org> - 0.6.4-4
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_34_Mass_Rebuild
