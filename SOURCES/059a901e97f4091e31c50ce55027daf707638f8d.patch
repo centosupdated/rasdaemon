@@ -1,4 +1,4 @@
-commit 3f9af0adc4c11b60c3969c0fc0bb209c0fbfdc8e
+commit 059a901e97f4091e31c50ce55027daf707638f8d
 Author: dann frazier <dann.frazier@canonical.com>
 Date:   Tue Apr 21 15:56:04 2020 -0600
 
@@ -19,10 +19,10 @@ Date:   Tue Apr 21 15:56:04 2020 -0600
     Tested-by: Shiju Jose <shiju.jose@huawei.com>
 
 diff --git a/util/ras-mc-ctl.in b/util/ras-mc-ctl.in
-index f361fd0..dd7d56f 100755
+index 8d6d866..665a042 100755
 --- a/util/ras-mc-ctl.in
 +++ b/util/ras-mc-ctl.in
-@@ -1247,7 +1247,7 @@ sub summary
+@@ -1230,7 +1230,7 @@ sub summary
  sub errors
  {
      require DBI;
@@ -31,7 +31,7 @@ index f361fd0..dd7d56f 100755
      my ($mcgcap,$mcgstatus, $status, $misc, $ip, $tsc, $walltime, $cpu, $cpuid, $apicid, $socketid, $cs, $bank, $cpuvendor, $bank_name, $mcgstatus_msg, $mcistatus_msg, $user_action, $mc_location);
      my ($timestamp, $etype, $severity, $etype_string, $severity_string, $fru_id, $fru_text, $cper_data);
      my ($bus_name, $dev_name, $driver_name, $reporter_name);
-@@ -1277,13 +1277,13 @@ sub errors
+@@ -1259,13 +1259,13 @@ sub errors
      $query_handle->finish;
  
      # PCIe AER aer_event errors

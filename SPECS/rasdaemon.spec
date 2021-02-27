@@ -24,11 +24,17 @@ Requires(post):		systemd
 Requires(preun):	systemd
 Requires(postun):	systemd
 
-Patch1: 659abc11853a4bfc7e9dd51f7c7a90449b1747a9.patch
-Patch2: 129f20ba5e0b8b5881539e0038e97ef353d5d294.patch
-Patch3: 51f989b7c599df88a2aad8dd27b129f448009fc4.patch
-Patch4: 3f9af0adc4c11b60c3969c0fc0bb209c0fbfdc8e.patch
-Patch5: 3f1fa60f2fef32c05bed1f21617311216ee80026.patch
+# twitter patches
+Patch1: d98326e8b6b2ac65ca64b1c7a71ba019232d3a7b.patch
+Patch2: 5d00690583860313916825ce891a7b0d8005a0f9.patch
+# PCIe display fix
+Patch3: 0862a096c3a1d0f993703ab3299f1ddfadf53d7f.patch
+Patch4: 059a901e97f4091e31c50ce55027daf707638f8d.patch
+# Page offlining patches
+Patch5: e4d27840e173491ab29c2d97017da9344e2c2526.patch
+Patch6: c329012ce4b44af08217f2a8f2b3b9b1b4b1c0d3.patch
+# Ras-mc-ctl fixes
+Patch7: 546cf713f667437fb6e283cc3dc090679eb47d08.patch
 
 %description
 %{name} is a RAS (Reliability, Availability and Serviceability) logging tool.
@@ -52,7 +58,7 @@ an utility for reporting current error counts from the EDAC sysfs files.
 %ifarch %{arm} aarch64
 %configure --enable-sqlite3 --enable-aer --enable-mce --enable-extlog --enable-devlink --enable-diskerror --enable-abrt-report --enable-non-standard --enable-arm --enable-hisi-ns-decode
 %else
-%configure --enable-sqlite3 --enable-aer --enable-mce --enable-extlog --enable-devlink --enable-diskerror --enable-abrt-report
+%configure --enable-sqlite3 --enable-aer --enable-mce --enable-extlog --enable-devlink --enable-diskerror --enable-abrt-report --enable-memory-ce-pfa
 %endif
 make %{?_smp_mflags}
 
@@ -70,10 +76,12 @@ rm INSTALL %{buildroot}/usr/include/*.h
 %{_unitdir}/*.service
 %{_sharedstatedir}/rasdaemon
 %{_sysconfdir}/ras/dimm_labels.d
+%{_sysconfdir}/sysconfig/rasdaemon
 
 %changelog
-* Tue Feb 23 2021 David Johansen <david@makewhat.is> - 0.6.6-1
+* Fri Feb 26 2021 David Johansen <david@makewhat.is> - 0.6.6-1
 - Bump to version 0.6.6 and include patches for ras-mc-ctl fixes
+- Include patches for page-offlining fixes
 
 * Wed Jan 27 2021 Fedora Release Engineering <releng@fedoraproject.org> - 0.6.4-4
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_34_Mass_Rebuild

@@ -1,4 +1,4 @@
-commit 51f989b7c599df88a2aad8dd27b129f448009fc4
+commit 0862a096c3a1d0f993703ab3299f1ddfadf53d7f
 Author: Shiju Jose <shiju.jose@huawei.com>
 Date:   Tue Aug 11 13:31:46 2020 +0100
 
@@ -10,7 +10,7 @@ Date:   Tue Aug 11 13:31:46 2020 +0100
     Signed-off-by: Mauro Carvalho Chehab <mchehab+huawei@kernel.org>
 
 diff --git a/util/ras-mc-ctl.in b/util/ras-mc-ctl.in
-index 5a4aaf6..f361fd0 100755
+index ff38143..dd7d56f 100755
 --- a/util/ras-mc-ctl.in
 +++ b/util/ras-mc-ctl.in
 @@ -1123,6 +1123,7 @@ sub summary

@@ -1,4 +1,4 @@
-commit 129f20ba5e0b8b5881539e0038e97ef353d5d294
+commit 5d00690583860313916825ce891a7b0d8005a0f9
 Author: Cong Wang <xiyou.wangcong@gmail.com>
 Date:   Fri Feb 28 12:37:15 2020 -0800
 
@@ -12,7 +12,7 @@ Date:   Fri Feb 28 12:37:15 2020 -0800
     Signed-off-by: Mauro Carvalho Chehab <mchehab+huawei@kernel.org>
 
 diff --git a/util/ras-mc-ctl.in b/util/ras-mc-ctl.in
-index b4e5856..5a4aaf6 100755
+index 54ab180..ff38143 100755
 --- a/util/ras-mc-ctl.in
 +++ b/util/ras-mc-ctl.in
 @@ -247,7 +247,7 @@ sub parse_dimm_nodes
