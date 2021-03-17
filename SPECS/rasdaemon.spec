@@ -76,7 +76,9 @@ rm INSTALL %{buildroot}/usr/include/*.h
 %{_unitdir}/*.service
 %{_sharedstatedir}/rasdaemon
 %{_sysconfdir}/ras/dimm_labels.d
+%ifnarch %{arm} aarch64
 %{_sysconfdir}/sysconfig/rasdaemon
+%endif
 
 %changelog
 * Fri Feb 26 2021 David Johansen <david@makewhat.is> - 0.6.6-1
