@@ -53,6 +53,8 @@ an utility for reporting current error counts from the EDAC sysfs files.
 %patch3 -p1
 %patch4 -p1
 %patch5 -p1
+%patch6 -p1
+%patch7 -p1
 
 %build
 %ifarch %{arm} aarch64
