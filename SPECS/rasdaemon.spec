@@ -1,6 +1,6 @@
 Name:			rasdaemon
 Version:		0.6.6
-Release:		1%{?dist}
+Release:		2%{?dist}
 Summary:		Utility to receive RAS error tracings
 License:		GPLv2
 URL:			http://git.infradead.org/users/mchehab/rasdaemon.git
@@ -83,6 +83,9 @@ rm INSTALL %{buildroot}/usr/include/*.h
 %endif
 
 %changelog
+* Thu Apr 01 2021 David Johansen <david@makewhat.is> - 0.6.6-2
+- Include later patches for ras-mc-ctl fixes
+
 * Fri Feb 26 2021 David Johansen <david@makewhat.is> - 0.6.6-1
 - Bump to version 0.6.6 and include patches for ras-mc-ctl fixes
 - Include patches for page-offlining fixes
