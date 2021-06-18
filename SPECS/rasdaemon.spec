@@ -1,6 +1,6 @@
 Name:			rasdaemon
-Version:		0.6.6
-Release:		2%{?dist}
+Version:		0.6.7
+Release:		1%{?dist}
 Summary:		Utility to receive RAS error tracings
 License:		GPLv2
 URL:			http://git.infradead.org/users/mchehab/rasdaemon.git
@@ -24,18 +24,6 @@ Requires(post):		systemd
 Requires(preun):	systemd
 Requires(postun):	systemd
 
-# twitter patches
-Patch1: d98326e8b6b2ac65ca64b1c7a71ba019232d3a7b.patch
-Patch2: 5d00690583860313916825ce891a7b0d8005a0f9.patch
-# PCIe display fix
-Patch3: 0862a096c3a1d0f993703ab3299f1ddfadf53d7f.patch
-Patch4: 059a901e97f4091e31c50ce55027daf707638f8d.patch
-# Page offlining patches
-Patch5: e4d27840e173491ab29c2d97017da9344e2c2526.patch
-Patch6: c329012ce4b44af08217f2a8f2b3b9b1b4b1c0d3.patch
-# Ras-mc-ctl fixes
-Patch7: 546cf713f667437fb6e283cc3dc090679eb47d08.patch
-
 %description
 %{name} is a RAS (Reliability, Availability and Serviceability) logging tool.
 It currently records memory errors, using the EDAC tracing events.
@@ -48,19 +36,12 @@ an utility for reporting current error counts from the EDAC sysfs files.
 
 %prep
 %setup -q
-%patch1 -p1
-%patch2 -p1
-%patch3 -p1
-%patch4 -p1
-%patch5 -p1
-%patch6 -p1
-%patch7 -p1
 
 %build
 %ifarch %{arm} aarch64
-%configure --enable-sqlite3 --enable-aer --enable-mce --enable-extlog --enable-devlink --enable-diskerror --enable-abrt-report --enable-non-standard --enable-arm --enable-hisi-ns-decode
+%configure --enable-sqlite3 --enable-aer --enable-mce --enable-extlog --enable-devlink --enable-diskerror --enable-abrt-report --enable-non-standard --enable-arm --enable-hisi-ns-decode --with-sysconfdefdir="%{_sysconfdir}/sysconfig"
 %else
-%configure --enable-sqlite3 --enable-aer --enable-mce --enable-extlog --enable-devlink --enable-diskerror --enable-abrt-report --enable-memory-ce-pfa
+%configure --enable-sqlite3 --enable-aer --enable-mce --enable-extlog --enable-devlink --enable-diskerror --enable-abrt-report --enable-memory-ce-pfa --with-sysconfdefdir="%{_sysconfdir}/sysconfig"
 %endif
 make %{?_smp_mflags}
 
@@ -76,13 +57,16 @@ rm INSTALL %{buildroot}/usr/include/*.h
 %{_sbindir}/ras-mc-ctl
 %{_mandir}/*/*
 %{_unitdir}/*.service
-%{_sharedstatedir}/rasdaemon
 %{_sysconfdir}/ras/dimm_labels.d
 %ifnarch %{arm} aarch64
 %{_sysconfdir}/sysconfig/rasdaemon
 %endif
 
 %changelog
+* Thu Jun 18 2021 David Johansen <david@makewhat.is> - 0.6.7-1
+- Build release 0.6.7 and remove backport patches
+- shardstatdir/rasdaemon is now created at runtime.
+
 * Thu Apr 01 2021 David Johansen <david@makewhat.is> - 0.6.6-2
 - Include later patches for ras-mc-ctl fixes
 
