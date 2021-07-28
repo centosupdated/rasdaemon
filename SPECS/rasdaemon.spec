@@ -1,6 +1,6 @@
 Name:			rasdaemon
 Version:		0.6.1
-Release:		5%{?dist}
+Release:		5.1%{?dist}
 Summary:		Utility to receive RAS error tracings
 Group:			Applications/System
 License:		GPLv2
@@ -27,6 +27,10 @@ Patch1: 60a91e4da4f2daf2b10143fc148a8043312b61e5.patch
 Patch2: a16ca0711001957ee98f2c124abce0fa1f801529.patch
 Patch3: add_upstream_labels.patch
 Patch4: b22be68453b2497e86cbd273b9cd56fadc5859e3.patch
+Patch5: 2a1d217660351c08eb2f8bccebf939abba2f7e69.patch
+Patch6: 8704a85d8dc3483423ec2934fee8132f85f8fdb6.patch
+Patch7: cc2ce5c65ed5a42eaa97aa3659854add6d808da5.patch
+Patch8: 854364ba44aee9bc5646f6537fc744b0b54aff37.patch
 
 %description
 %{name} is a RAS (Reliability, Availability and Serviceability) logging tool.
@@ -44,6 +48,10 @@ an utility for reporting current error counts from the EDAC sysfs files.
 %patch2 -p1
 %patch3 -p1
 %patch4 -p1
+%patch5 -p1
+%patch6 -p1
+%patch7 -p1
+%patch8 -p1
 
 %build
 %ifarch %{arm} aarch64
@@ -70,6 +78,9 @@ rm INSTALL %{buildroot}/usr/include/*.h
 %{_sysconfdir}/ras/dimm_labels.d
 
 %changelog
+* Wed May 26 2021 Aristeu Rozanski <aris@redhat.com> 0.6.1-5.1
+- Add support for AMD SMCA [1975506]
+
 * Wed Apr 08 2020 Aristeu Rozanski <aris@redhat.com> 0.6.1-5
 - Fix high CPU usage when CPUs are offline [1683420]
 
