@@ -1,6 +1,6 @@
 Name:			rasdaemon
 Version:		0.6.7
-Release:		1%{?dist}
+Release:		2%{?dist}
 Summary:		Utility to receive RAS error tracings
 License:		GPLv2
 URL:			http://git.infradead.org/users/mchehab/rasdaemon.git
@@ -63,6 +63,9 @@ rm INSTALL %{buildroot}/usr/include/*.h
 %endif
 
 %changelog
+* Thu Sep 30 2021 Justin Vreeland <jvreeland@twitter.com> - 0.6.7-2
+- Bump release for aarch64
+
 * Thu Jun 18 2021 David Johansen <david@makewhat.is> - 0.6.7-1
 - Build release 0.6.7 and remove backport patches
 - shardstatdir/rasdaemon is now created at runtime.
