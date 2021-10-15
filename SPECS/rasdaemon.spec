@@ -1,6 +1,6 @@
 Name:			rasdaemon
 Version:		0.6.1
-Release:		7%{?dist}
+Release:		8%{?dist}
 Summary:		Utility to receive RAS error tracings
 Group:			Applications/System
 License:		GPLv2
@@ -65,7 +65,7 @@ an utility for reporting current error counts from the EDAC sysfs files.
 
 %build
 %ifarch %{arm} aarch64
-%configure --enable-mce --enable-aer --enable-sqlite3 --enable-extlog --enable-abrt-report --enable-non-standard --enable-hisi-ns-decode --enable-arm
+%configure --enable-aer --enable-sqlite3 --enable-abrt-report --enable-non-standard --enable-hisi-ns-decode --enable-arm
 %else
 %configure --enable-mce --enable-aer --enable-sqlite3 --enable-extlog --enable-abrt-report
 %endif
@@ -88,6 +88,9 @@ rm INSTALL %{buildroot}/usr/include/*.h
 %{_sysconfdir}/ras/dimm_labels.d
 
 %changelog
+* Thu Aug 26 2021 Aristeu Rozanski <aris@redhat.com> 0.6.1-8
+- Disable MCE and extlog in arm packages [2009499]
+
 * Thu Aug 26 2021 Aristeu Rozanski <aris@redhat.com> 0.6.1-7
 - Add support for AMD SMCA banks for family 19 [1991955]
 
