@@ -1,6 +1,6 @@
 Name:			rasdaemon
 Version:		0.6.1
-Release:		8%{?dist}
+Release:		12%{?dist}
 Summary:		Utility to receive RAS error tracings
 Group:			Applications/System
 License:		GPLv2
@@ -12,6 +12,7 @@ BuildRequires:		gettext-devel
 BuildRequires:		perl-generators
 BuildRequires:		sqlite-devel
 BuildRequires:		systemd
+BuildRequires:		libtool
 Provides:		bundled(kernel-event-lib)
 Requires:		hwdata
 Requires:		perl-DBD-SQLite
@@ -36,6 +37,13 @@ Patch10: 28ea956acc2dab7c18b4701f9657afb9ab3ddc79.patch
 Patch11: aecf33aa70331670c06db6b652712b476e24051c.patch
 Patch12: 7937f0d6c2aaaed096f3a3d306416743c0dcb7a4.patch
 Patch13: rasdaemon-ras-mc-ctl-Fix-script-to-parse-dimm-sizes.patch
+Patch14: 0862a096c3a1d0f993703ab3299f1ddfadf53d7f.patch
+Patch15: 546cf713f667437fb6e283cc3dc090679eb47d08.patch
+Patch16: 2290d65b97311dd5736838f1e285355f7f357046.patch
+Patch17: 16d929b024c31d54a7f8a72eab094376c7be27f5.patch
+Patch18: b497a3d6a39d402c41065e9284d49114b97e3bfe.patch
+Patch19: ce6e7864f11f709c4f803828fbc8e507d115d03b.patch
+Patch20: a8c776ed94f68ae31d7b5f74e19545698898c13c.patch
 
 %description
 %{name} is a RAS (Reliability, Availability and Serviceability) logging tool.
@@ -62,12 +70,23 @@ an utility for reporting current error counts from the EDAC sysfs files.
 %patch11 -p1
 %patch12 -p1
 %patch13 -p1
+%patch14 -p1
+%patch15 -p1
+%patch16 -p1
+%patch17 -p1
+%patch18 -p1
+%patch19 -p1
+%patch20 -p1
+
+# The tarball is locked in time the first time aclocal was ran and will keep
+# requiring an older version of automake
+autoreconf -vfi
 
 %build
 %ifarch %{arm} aarch64
 %configure --enable-aer --enable-sqlite3 --enable-abrt-report --enable-non-standard --enable-hisi-ns-decode --enable-arm
 %else
-%configure --enable-mce --enable-aer --enable-sqlite3 --enable-extlog --enable-abrt-report
+%configure --enable-mce --enable-aer --enable-sqlite3 --enable-extlog --enable-abrt-report --enable-memory-failure
 %endif
 make %{?_smp_mflags}
 
@@ -88,6 +107,18 @@ rm INSTALL %{buildroot}/usr/include/*.h
 %{_sysconfdir}/ras/dimm_labels.d
 
 %changelog
+* Tue Oct 12 2021 Aristeu Rozanski <aris@redhat.com> 0.6.1-12
+- Adding missing bits from b497a3d6a39d402c41065e9284d49114b97e3bfe [1923254]
+
+* Tue Oct 12 2021 Aristeu Rozanski <aris@redhat.com> 0.6.1-11
+- Removed bits from devlink and diskerrors that aren't used yet [1923254]
+
+* Tue Oct 12 2021 Aristeu Rozanski <aris@redhat.com> 0.6.1-10
+- Add miscellaneous patches required by customer [1923254]
+
+* Wed Oct 06 2021 Aristeu Rozanski <aris@redhat.com> 0.6.1-9
+- Prevent ras-mc-ctl trying to access extlog and mce tables if rasdaemon was built without support for them [2011404]
+
 * Thu Aug 26 2021 Aristeu Rozanski <aris@redhat.com> 0.6.1-8
 - Disable MCE and extlog in arm packages [2009499]
 
@@ -194,4 +225,3 @@ rm INSTALL %{buildroot}/usr/include/*.h
 
 * Mon May 20 2013 Mauro Carvalho Chehab <mchehab@redhat.com> 0.3.0-1
 - Package created
-
