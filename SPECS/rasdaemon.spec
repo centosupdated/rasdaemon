@@ -1,6 +1,6 @@
 Name:			rasdaemon
 Version:		0.6.1
-Release:		5.1%{?dist}
+Release:		6%{?dist}
 Summary:		Utility to receive RAS error tracings
 Group:			Applications/System
 License:		GPLv2
@@ -78,8 +78,8 @@ rm INSTALL %{buildroot}/usr/include/*.h
 %{_sysconfdir}/ras/dimm_labels.d
 
 %changelog
-* Wed May 26 2021 Aristeu Rozanski <aris@redhat.com> 0.6.1-5.1
-- Add support for AMD SMCA [1975506]
+* Wed May 26 2021 Aristeu Rozanski <aris@redhat.com> 0.6.1-6
+- Add support for AMD SMCA [1965011]
 
 * Wed Apr 08 2020 Aristeu Rozanski <aris@redhat.com> 0.6.1-5
 - Fix high CPU usage when CPUs are offline [1683420]
