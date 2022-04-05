@@ -1,19 +1,40 @@
 Name:			rasdaemon
-Version:		0.6.4
-Release:		6%{?dist}
+Version:		0.6.7
+Release:		5%{?dist}
 Summary:		Utility to receive RAS error tracings
 License:		GPLv2
 URL:			http://git.infradead.org/users/mchehab/rasdaemon.git
 Source0:		http://www.infradead.org/~mchehab/rasdaemon/%{name}-%{version}.tar.bz2
-Patch0:			rasdaemon-avoid-multiple-definitions.patch
+Patch0: labels.patch
+Patch1: fcdffdcb28ece67ed78e3575a3dce45d9dd4f015.patch
+Patch2: f7cdd720297cd17e405a7170c04df89d1d9536f8.patch
+Patch3: 2b37a26dcec389723f75d69d3da9c2f15f6c317d.patch
+Patch4: dda7d95bcbbb95e0db557a7a9325ee9815ab4e9b.patch
+Patch5: 738bafafdcb2e8b0ced32fff31b13754d571090b.patch
+Patch6: 1ff5f3d2a0fcd48add9462567c30fe0e14585fb4.patch
+Patch7: 9acef39f13833f7d53ef96abc5a72e79384260f4.patch
+Patch8: 28ea956acc2dab7c18b4701f9657afb9ab3ddc79.patch
+Patch9: aecf33aa70331670c06db6b652712b476e24051c.patch
+Patch10: 7937f0d6c2aaaed096f3a3d306416743c0dcb7a4.patch
+Patch11: ec443ec0add059fa897f844349e1a2345d81713c.patch
+Patch12: 9a5baed97b21af31064d9995ffcfaac0e9d7983e.patch
+Patch13: b4402d36e1b42fb7b0d8ddccc83463a6e622dbc4.patch
+Patch14: 50565005b10fe909c66f1c90f2feb95712427c7d.patch
+Patch15: fc1dd37d422fc907416afd028514fff59b63ae12.patch
+Patch16: 6bc43db1b6b3d73805179c21d1dd5521e8dc0f74.patch
+Patch17: 2b6a54b0d31e02e657171fd27f4e31d996756bc6.patch
+Patch18: 7ccf12f5ae26a055926d175d908c7930293438c4.patch
 
 ExcludeArch:		s390 s390x
-BuildRequires: make
+BuildRequires:		make
 BuildRequires:		gcc
 BuildRequires:		gettext-devel
 BuildRequires:		perl-generators
 BuildRequires:		sqlite-devel
 BuildRequires:		systemd
+BuildRequires:		autoconf
+BuildRequires:		automake
+BuildRequires:		libtool
 Provides:		bundled(kernel-event-lib)
 Requires:		hwdata
 Requires:		perl-DBD-SQLite
@@ -38,6 +59,28 @@ an utility for reporting current error counts from the EDAC sysfs files.
 %prep
 %setup -q
 %patch0 -p1
+%patch1 -p1
+%patch2 -p1
+%patch3 -p1
+%patch4 -p1
+%patch5 -p1
+%patch6 -p1
+%patch7 -p1
+%patch8 -p1
+%patch9 -p1
+%patch10 -p1
+%patch11 -p1
+%patch12 -p1
+%patch13 -p1
+%patch14 -p1
+%patch15 -p1
+%patch16 -p1
+%patch17 -p1
+%patch18 -p1
+
+# The tarball is locked in time the first time aclocal was ran and will keep
+# requiring an older version of automake
+autoreconf -vfi
 
 %build
 %ifarch %{arm} aarch64
@@ -52,6 +95,11 @@ make install DESTDIR=%{buildroot}
 install -D -p -m 0644 misc/rasdaemon.service %{buildroot}/%{_unitdir}/rasdaemon.service
 install -D -p -m 0644 misc/ras-mc-ctl.service %{buildroot}%{_unitdir}/ras-mc-ctl.service
 rm INSTALL %{buildroot}/usr/include/*.h
+mkdir -p %{buildroot}/%{_sharedstatedir}/rasdaemon
+install -d -p -m 0755 %{buildroot}/%{_sharedstatedir}/rasdaemon
+mkdir -p %{buildroot}/%{_sysconfdir}/sysconfig
+install -D -p -m 0644 misc/rasdaemon.env %{buildroot}/%{_sysconfdir}/sysconfig/rasdaemon
+sed -i "s/^PAGE_CE_ACTION=.*/PAGE_CE_ACTION=account/" %{buildroot}/%{_sysconfdir}/sysconfig/rasdaemon
 
 %files
 %doc AUTHORS ChangeLog COPYING README TODO
@@ -61,8 +109,26 @@ rm INSTALL %{buildroot}/usr/include/*.h
 %{_unitdir}/*.service
 %{_sharedstatedir}/rasdaemon
 %{_sysconfdir}/ras/dimm_labels.d
+%{_sysconfdir}/sysconfig/rasdaemon
 
 %changelog
+* Thu Mar 24 2022 Aristeu Rozanski <aris@redhat.com> 0.6.7-5
+- Trying to guess what's going on on the testing side [2065729]
+
+* Thu Mar 24 2022 Aristeu Rozanski <aris@redhat.com> 0.6.7-4
+- Adding simple test to stop being gated [2065729]
+
+* Thu Mar 24 2022 Aristeu Rozanski <aris@redhat.com> 0.6.7-3
+- Adding gating.yaml [2065729]
+
+* Fri Mar 18 2022 Aristeu Rozanski <aris@redhat.com> 0.6.7-2
+- Adding missing rasdaemon environment configuration to /etc/sysconfig/rasdaemon [2065729]
+
+* Tue Feb 08 2022 Aristeu Rozanski <aris@redhat.com> 0.6.7-1
+- Bumped to 0.6.7
+- Backported patches that sit on top of 0.6.7 without being released
+  Related: rhbz#2052190
+
 * Tue Aug 10 2021 Mohan Boddu <mboddu@redhat.com> - 0.6.4-6
 - Rebuilt for IMA sigs, glibc 2.34, aarch64 flags
   Related: rhbz#1991688
