@@ -1,6 +1,6 @@
 Name:			rasdaemon
 Version:		0.6.7
-Release:		5%{?dist}
+Release:		8%{?dist}
 Summary:		Utility to receive RAS error tracings
 License:		GPLv2
 URL:			http://git.infradead.org/users/mchehab/rasdaemon.git
@@ -24,6 +24,8 @@ Patch15: fc1dd37d422fc907416afd028514fff59b63ae12.patch
 Patch16: 6bc43db1b6b3d73805179c21d1dd5521e8dc0f74.patch
 Patch17: 2b6a54b0d31e02e657171fd27f4e31d996756bc6.patch
 Patch18: 7ccf12f5ae26a055926d175d908c7930293438c4.patch
+Patch19: 9415b7449c70f5ea4a0209ddb89c2f5f392d3b4b.patch
+Patch20: d0e0bb3d73c4bc5060da20270a089857bba2a64c.patch
 
 ExcludeArch:		s390 s390x
 BuildRequires:		make
@@ -77,6 +79,8 @@ an utility for reporting current error counts from the EDAC sysfs files.
 %patch16 -p1
 %patch17 -p1
 %patch18 -p1
+%patch19 -p1
+%patch20 -p1
 
 # The tarball is locked in time the first time aclocal was ran and will keep
 # requiring an older version of automake
@@ -112,6 +116,15 @@ sed -i "s/^PAGE_CE_ACTION=.*/PAGE_CE_ACTION=account/" %{buildroot}/%{_sysconfdir
 %{_sysconfdir}/sysconfig/rasdaemon
 
 %changelog
+* Tue May 03 2022 Aristeu Rozanski <aris@redhat.com> 0.6.7-8
+- Update ras-mc-ctl manpage to match current options [2079132]
+
+* Mon May 02 2022 Aristeu Rozanski <aris@redhat.com> 0.6.7-7
+- Fix issue printing memory module sizes [2080596]
+
+* Thu Mar 31 2022 Aristeu Rozanski <aris@redhat.com> 0.6.7-6
+- Merging 2065729 fixes into 9.1 branch [2067499]
+
 * Thu Mar 24 2022 Aristeu Rozanski <aris@redhat.com> 0.6.7-5
 - Trying to guess what's going on on the testing side [2065729]
 
