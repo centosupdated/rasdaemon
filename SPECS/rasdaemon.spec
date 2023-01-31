@@ -1,6 +1,6 @@
 Name:			rasdaemon
 Version:		0.6.1
-Release:		12%{?dist}
+Release:		13%{?dist}
 Summary:		Utility to receive RAS error tracings
 Group:			Applications/System
 License:		GPLv2
@@ -44,6 +44,9 @@ Patch17: 16d929b024c31d54a7f8a72eab094376c7be27f5.patch
 Patch18: b497a3d6a39d402c41065e9284d49114b97e3bfe.patch
 Patch19: ce6e7864f11f709c4f803828fbc8e507d115d03b.patch
 Patch20: a8c776ed94f68ae31d7b5f74e19545698898c13c.patch
+Patch21: 899fcc2cf21c86b5462c8f4441cd9c92b3d75f7d.patch
+Patch22: e8b97ec14a11764fedfea50bd4d96ddda43c7fc1.patch
+Patch23: ce33041e0abfa20054ff5d6874ffbd1ab592558d.patch
 
 %description
 %{name} is a RAS (Reliability, Availability and Serviceability) logging tool.
@@ -77,6 +80,9 @@ an utility for reporting current error counts from the EDAC sysfs files.
 %patch18 -p1
 %patch19 -p1
 %patch20 -p1
+%patch21 -p1
+%patch22 -p1
+%patch23 -p1
 
 # The tarball is locked in time the first time aclocal was ran and will keep
 # requiring an older version of automake
@@ -107,6 +113,9 @@ rm INSTALL %{buildroot}/usr/include/*.h
 %{_sysconfdir}/ras/dimm_labels.d
 
 %changelog
+* Mon Jan 23 2023 Aristeu Rozanski <aris@redhat.com> 0.6.1-13
+- Fixing covscan issues [2073516]
+
 * Tue Oct 12 2021 Aristeu Rozanski <aris@redhat.com> 0.6.1-12
 - Adding missing bits from b497a3d6a39d402c41065e9284d49114b97e3bfe [1923254]
 
