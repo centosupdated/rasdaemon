@@ -1,6 +1,6 @@
 Name:			rasdaemon
 Version:		0.6.7
-Release:		2%{?dist}
+Release:		2%{?dist}.1
 Summary:		Utility to receive RAS error tracings
 License:		GPLv2
 URL:			http://git.infradead.org/users/mchehab/rasdaemon.git
@@ -63,6 +63,9 @@ rm INSTALL %{buildroot}/usr/include/*.h
 %endif
 
 %changelog
+* Wed Mar 01 2023 Michel Alexandre Salim <salimma@centosproject.org> - 0.6.7-2.1
+- Rebuild to fix vendor tag
+
 * Thu Sep 30 2021 Justin Vreeland <jvreeland@twitter.com> - 0.6.7-2
 - Bump release for aarch64
 
