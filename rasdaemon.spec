@@ -1,15 +1,21 @@
 Name:			rasdaemon
 Version:		0.6.7
-Release:		2%{?dist}.1
+Release:		3%{?dist}
 Summary:		Utility to receive RAS error tracings
 License:		GPLv2
 URL:			http://git.infradead.org/users/mchehab/rasdaemon.git
 Source0:		http://www.infradead.org/~mchehab/rasdaemon/%{name}-%{version}.tar.bz2
+# add unified SEL logging for OpenBMC
+# https://github.com/mchehab/rasdaemon/pull/97
+Patch0:			https://github.com/mchehab/rasdaemon/pull/97.patch#/%{name}-openbmc-unified-sel.diff
 
 ExcludeArch:		s390 s390x
-BuildRequires: make
+BuildRequires:		autoconf
+BuildRequires:		automake
+BuildRequires:		libtool
 BuildRequires:		gcc
 BuildRequires:		gettext-devel
+BuildRequires:		make
 BuildRequires:		perl-generators
 BuildRequires:		sqlite-devel
 BuildRequires:		systemd
@@ -35,13 +41,14 @@ EDAC drivers and DIMM labels are loaded at system startup, as well as
 an utility for reporting current error counts from the EDAC sysfs files.
 
 %prep
-%setup -q
+%autosetup -p1
+autoreconf -fiv
 
 %build
 %ifarch %{arm} aarch64
-%configure --enable-sqlite3 --enable-aer --enable-mce --enable-extlog --enable-devlink --enable-diskerror --enable-abrt-report --enable-non-standard --enable-arm --enable-hisi-ns-decode --with-sysconfdefdir="%{_sysconfdir}/sysconfig"
+%configure --enable-sqlite3 --enable-aer --enable-mce --enable-extlog --enable-devlink --enable-diskerror --enable-abrt-report --enable-non-standard --enable-arm --enable-hisi-ns-decode --enable-openbmc-unified-sel --with-sysconfdefdir="%{_sysconfdir}/sysconfig"
 %else
-%configure --enable-sqlite3 --enable-aer --enable-mce --enable-extlog --enable-devlink --enable-diskerror --enable-abrt-report --enable-memory-ce-pfa --with-sysconfdefdir="%{_sysconfdir}/sysconfig"
+%configure --enable-sqlite3 --enable-aer --enable-mce --enable-extlog --enable-devlink --enable-diskerror --enable-abrt-report --enable-memory-ce-pfa --enable-openbmc-unified-sel --with-sysconfdefdir="%{_sysconfdir}/sysconfig"
 %endif
 make %{?_smp_mflags}
 
@@ -63,13 +70,16 @@ rm INSTALL %{buildroot}/usr/include/*.h
 %endif
 
 %changelog
+* Tue Jun 27 2023 Michel Alexandre Salim <salimma@centosproject.org> - 0.6.7-3
+- Enable unified SEL logging for OpenBMC
+
 * Wed Mar 01 2023 Michel Alexandre Salim <salimma@centosproject.org> - 0.6.7-2.1
 - Rebuild to fix vendor tag
 
 * Thu Sep 30 2021 Justin Vreeland <jvreeland@twitter.com> - 0.6.7-2
 - Bump release for aarch64
 
-* Thu Jun 18 2021 David Johansen <david@makewhat.is> - 0.6.7-1
+* Fri Jun 18 2021 David Johansen <david@makewhat.is> - 0.6.7-1
 - Build release 0.6.7 and remove backport patches
 - shardstatdir/rasdaemon is now created at runtime.
 
