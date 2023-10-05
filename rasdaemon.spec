@@ -1,6 +1,6 @@
 Name:			rasdaemon
 Version:		0.6.7
-Release:		3%{?dist}
+Release:		4%{?dist}
 Summary:		Utility to receive RAS error tracings
 License:		GPLv2
 URL:			http://git.infradead.org/users/mchehab/rasdaemon.git
