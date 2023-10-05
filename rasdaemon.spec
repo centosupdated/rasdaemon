@@ -7,7 +7,11 @@ URL:			http://git.infradead.org/users/mchehab/rasdaemon.git
 Source0:		http://www.infradead.org/~mchehab/rasdaemon/%{name}-%{version}.tar.bz2
 # add unified SEL logging for OpenBMC
 # https://github.com/mchehab/rasdaemon/pull/97
-Patch0:			https://github.com/mchehab/rasdaemon/pull/97.patch#/%{name}-openbmc-unified-sel.diff
+# not downloading the latest as we can't cleanly apply the PR
+Patch0:			%{name}-openbmc-unified-sel.diff
+# Patch1:			https://github.com/mchehab/rasdaemon/pull/97/commits/414a8bc15285ab9cad8523b90daf0a86f7843ba0.patch#/%%{name}-cli-logging-argument.diff
+Patch2:			https://github.com/mchehab/rasdaemon/pull/97/commits/626f7c90ff943be9cdc5ca3d3bbeac644bef2485.patch#/%{name}-log-correctable-errors-only.diff
+Patch3:			https://github.com/mchehab/rasdaemon/pull/97/commits/bcffec13f53796fe150f6464540d5e324ea6977d.patch#/%{name}-fix-typo.diff
 
 ExcludeArch:		s390 s390x
 BuildRequires:		autoconf
@@ -41,7 +45,11 @@ EDAC drivers and DIMM labels are loaded at system startup, as well as
 an utility for reporting current error counts from the EDAC sysfs files.
 
 %prep
+%if 0%{?facebook}
 %autosetup -p1
+%else
+%autosetup -N
+%endif
 autoreconf -fiv
 
 %build
@@ -70,6 +78,10 @@ rm INSTALL %{buildroot}/usr/include/*.h
 %endif
 
 %changelog
+* Thu Oct 05 2023 Michel Lind <salimma@centosproject.org> - 0.6.7-4
+- Update unified SEL logging to only log correctable errors
+- Limit unified SEL logging changes to hs+fb builds for now
+
 * Tue Jun 27 2023 Michel Alexandre Salim <salimma@centosproject.org> - 0.6.7-3
 - Enable unified SEL logging for OpenBMC
 
