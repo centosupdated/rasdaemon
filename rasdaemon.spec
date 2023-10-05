@@ -14,9 +14,11 @@ Patch2:			https://github.com/mchehab/rasdaemon/pull/97/commits/626f7c90ff943be9c
 Patch3:			https://github.com/mchehab/rasdaemon/pull/97/commits/bcffec13f53796fe150f6464540d5e324ea6977d.patch#/%{name}-fix-typo.diff
 
 ExcludeArch:		s390 s390x
+%if 0%{?facebook}
 BuildRequires:		autoconf
 BuildRequires:		automake
 BuildRequires:		libtool
+%endif
 BuildRequires:		gcc
 BuildRequires:		gettext-devel
 BuildRequires:		make
@@ -47,10 +49,10 @@ an utility for reporting current error counts from the EDAC sysfs files.
 %prep
 %if 0%{?facebook}
 %autosetup -p1
+autoreconf -fiv
 %else
 %autosetup -N
 %endif
-autoreconf -fiv
 
 %build
 %ifarch %{arm} aarch64
