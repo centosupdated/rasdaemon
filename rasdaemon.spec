@@ -1,33 +1,28 @@
 Name:			rasdaemon
-Version:		0.6.7
-Release:		4%{?dist}
+Version:		0.8.1
+Release:		1%{?dist}
 Summary:		Utility to receive RAS error tracings
-License:		GPLv2
+License:		GPL-2.0-only
 URL:			http://git.infradead.org/users/mchehab/rasdaemon.git
 Source0:		http://www.infradead.org/~mchehab/rasdaemon/%{name}-%{version}.tar.bz2
-# add unified SEL logging for OpenBMC
-# https://github.com/mchehab/rasdaemon/pull/97
-# not downloading the latest as we can't cleanly apply the PR
-Patch0:			%{name}-openbmc-unified-sel.diff
-# Patch1:			https://github.com/mchehab/rasdaemon/pull/97/commits/414a8bc15285ab9cad8523b90daf0a86f7843ba0.patch#/%%{name}-cli-logging-argument.diff
-Patch2:			https://github.com/mchehab/rasdaemon/pull/97/commits/626f7c90ff943be9cdc5ca3d3bbeac644bef2485.patch#/%{name}-log-correctable-errors-only.diff
-Patch3:			https://github.com/mchehab/rasdaemon/pull/97/commits/bcffec13f53796fe150f6464540d5e324ea6977d.patch#/%{name}-fix-typo.diff
+# ipmitool SEL logging for OpenBMC
+# https://github.com/mchehab/rasdaemon/pull/180
+# needs slight modification to account for header changes in one source file
+Patch0:			%{name}-openbmc-ipmitool-sel-logging.diff
 
 ExcludeArch:		s390 s390x
-%if 0%{?facebook}
-BuildRequires:		autoconf
-BuildRequires:		automake
-BuildRequires:		libtool
-%endif
-BuildRequires:		gcc
-BuildRequires:		gettext-devel
 BuildRequires:		make
+BuildRequires:		gcc
+BuildRequires:		autoconf automake libtool
+BuildRequires:		gettext-devel
 BuildRequires:		perl-generators
 BuildRequires:		sqlite-devel
 BuildRequires:		systemd
+BuildRequires:		libtraceevent-devel
 Provides:		bundled(kernel-event-lib)
 Requires:		hwdata
 Requires:		perl-DBD-SQLite
+Requires:		libtraceevent
 %ifarch %{ix86} x86_64
 Requires:		dmidecode
 %endif
@@ -49,37 +44,56 @@ an utility for reporting current error counts from the EDAC sysfs files.
 %prep
 %if 0%{?facebook}
 %autosetup -p1
-autoreconf -fiv
 %else
-%autosetup -N
+%setup -q
 %endif
+autoreconf -vfi
 
 %build
 %ifarch %{arm} aarch64
-%configure --enable-sqlite3 --enable-aer --enable-mce --enable-extlog --enable-devlink --enable-diskerror --enable-abrt-report --enable-non-standard --enable-arm --enable-hisi-ns-decode --enable-openbmc-unified-sel --with-sysconfdefdir="%{_sysconfdir}/sysconfig"
+%configure --enable-sqlite3 --enable-aer --enable-non-standard --enable-arm \
+	   --enable-mce --enable-extlog --enable-devlink --enable-diskerror \
+	   --enable-memory-failure --enable-abrt-report --enable-hisi-ns-decode \
+	   --enable-memory-ce-pfa --enable-amp-ns-decode --enable-cpu-fault-isolation \
+%if 0%{?facebook}
+	   --enable-openbmc-unified-sel \
+%endif
+	   --with-sysconfdefdir=%{_sysconfdir}/sysconfig
 %else
-%configure --enable-sqlite3 --enable-aer --enable-mce --enable-extlog --enable-devlink --enable-diskerror --enable-abrt-report --enable-memory-ce-pfa --enable-openbmc-unified-sel --with-sysconfdefdir="%{_sysconfdir}/sysconfig"
+%configure --enable-sqlite3 --enable-aer \
+	   --enable-mce --enable-extlog --enable-devlink --enable-diskerror \
+	   --enable-memory-failure --enable-abrt-report --enable-cpu-fault-isolation \
+%if 0%{?facebook}
+	   --enable-openbmc-unified-sel \
+%endif
+	   --with-sysconfdefdir=%{_sysconfdir}/sysconfig
 %endif
 make %{?_smp_mflags}
 
 %install
 make install DESTDIR=%{buildroot}
-install -D -p -m 0644 misc/rasdaemon.service %{buildroot}/%{_unitdir}/rasdaemon.service
+install -D -p -m 0644 misc/rasdaemon.service %{buildroot}%{_unitdir}/rasdaemon.service
 install -D -p -m 0644 misc/ras-mc-ctl.service %{buildroot}%{_unitdir}/ras-mc-ctl.service
+install -D -p -m 0655 misc/rasdaemon.env %{buildroot}%{_sysconfdir}/sysconfig/%{name}
 rm INSTALL %{buildroot}/usr/include/*.h
 
 %files
-%doc AUTHORS ChangeLog COPYING README TODO
+%doc AUTHORS ChangeLog COPYING README.md TODO
 %{_sbindir}/rasdaemon
 %{_sbindir}/ras-mc-ctl
 %{_mandir}/*/*
 %{_unitdir}/*.service
 %{_sysconfdir}/ras/dimm_labels.d
-%ifnarch %{arm} aarch64
-%{_sysconfdir}/sysconfig/rasdaemon
-%endif
+%{_sysconfdir}/ras/triggers/mc_event_trigger
+%{_sysconfdir}/ras/triggers/mem_fail_trigger
+%config(noreplace) %{_sysconfdir}/sysconfig/%{name}
 
 %changelog
+* Thu Sep 19 2024 Michel Lind <salimma@centosproject.org> - 0.8.1-1
+- Update to 0.8.1
+- Update SEL logging patch to PR 180
+- Incorporate changes from Fedora's rasdaemon-0.8.0-5.fc41
+
 * Thu Oct 05 2023 Michel Lind <salimma@centosproject.org> - 0.6.7-4
 - Update unified SEL logging to only log correctable errors
 - Limit unified SEL logging changes to hs+fb builds for now
